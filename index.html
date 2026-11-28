@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Calculator</title>
+        <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
+        .box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        input, select, button { margin: 5px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+        </style>
+    </head>
+    <body>
+        <h1>Simple Calculator & Number Converter</h1>
+        <div class="box">
+        <h3>Calculator</h3>
+        <form id="calculator">
+            <input type="number" id="num1" placeholder="Enter first number">
+            <select id="operator">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="num2" placeholder="Enter second number">
+            
+            <button type="button" onclick="calculate()">Calculate</button>
+        </form>
+        <p id="result"></p>
+        </div>
+        
+
+
+    <div class="box">
+        <h3>Decimal Number Converter</h3>
+        <input type="number" id="decInput" placeholder="Enter a decimal integer">
+        <button type="button" onclick="convertNumber()">Convert</button>
+        <p><strong>Binary:</strong> <span id="binResult">-</span></p>
+        <p><strong>Octal:</strong> <span id="octResult">-</span></p>
+        <p><strong>Hexadecimal:</strong> <span id="hexResult">-</span></p>
+    </div>
+            
+        
+        
+
+        <script>
+            function calculate() {
+                const num1 = parseFloat(document.getElementById('num1').value);
+                const num2 = parseFloat(document.getElementById('num2').value);
+                const op = document.getElementById('operator').value;
+
+                let result;
+                switch (op) {
+                    case '+':
+                        result = num1 + num2;
+                        break;
+                    case '-':
+                        result = num1 - num2;
+                        break;
+                    case '*':
+                        result = num1 * num2;
+                        break;
+                    case '/':
+                        if (num2 !== 0) {
+                            result = num1 / num2;
+                        } else {
+                            document.getElementById('result').innerText = "Error: Division by zero is not possible";
+                            return;
+                        }
+                        break;
+                    default:
+                        document.getElementById('result').innerText = "Error: Invalid operator";
+                        return;
+                }
+
+                document.getElementById('result').innerText = "Result: " + result;
+            }
+            function convertNumber() {
+            const dec = parseInt(document.getElementById('decInput').value, 10);
+
+            if (isNaN(dec)) {
+                alert("Please enter a valid integer.");
+                return;
+            }
+
+            document.getElementById('binResult').innerText = dec.toString(2);
+            document.getElementById('octResult').innerText = dec.toString(8);
+            document.getElementById('hexResult').innerText = dec.toString(16).toUpperCase();
+        }
+        </script>
+    </body>
+</html>
